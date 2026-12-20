@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Income and Expense Tracker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>My Money Tracker</h1>
+    <button id="themeBtn" type="button">Dark mode</button>
+  </header>
+
+  <main>
+    <section class="cards">
+      <h2 class="hidden">Summary</h2>
+      <div class="card income">
+        <p>Total income</p>
+        <strong id="income">₹0.00</strong>
+      </div>
+      <div class="card expense">
+        <p>Total expenses</p>
+        <strong id="expense">₹0.00</strong>
+      </div>
+      <div class="card balance">
+        <p>Balance</p>
+        <strong id="balance">₹0.00</strong>
+      </div>
+    </section>
+
+    <section class="box">
+      <h2>Add a transaction</h2>
+      <form id="form" novalidate>
+        <label for="description">Description</label>
+        <input type="text" id="description" placeholder="e.g. Bus fare">
+        <span class="error" id="descriptionError"></span>
+
+        <label for="amount">Amount (₹)</label>
+        <input type="number" id="amount" step="0.01" placeholder="0.00">
+        <span class="error" id="amountError"></span>
+
+        <label for="type">Type</label>
+        <select id="type">
+          <option value="">Select type</option>
+          <option value="income">Income</option>
+          <option value="expense">Expense</option>
+        </select>
+        <span class="error" id="typeError"></span>
+
+        <label for="category">Category</label>
+        <select id="category">
+          <option value="">Select category</option>
+          <option>Food</option>
+          <option>Transport</option>
+          <option>Study</option>
+          <option>Entertainment</option>
+          <option>Salary</option>
+          <option>Other</option>
+        </select>
+        <span class="error" id="categoryError"></span>
+
+        <label for="date">Date</label>
+        <input type="date" id="date">
+        <span class="error" id="dateError"></span>
+
+        <button type="submit">Add</button>
+      </form>
+    </section>
+
+    <section class="box">
+      <h2>Transactions</h2>
+      <div class="toolbar">
+        <label for="filter">Show:</label>
+        <select id="filter">
+          <option value="all">All</option>
+          <option value="income">Income</option>
+          <option value="expense">Expenses</option>
+        </select>
+        <button id="csvBtn" type="button">Download CSV</button>
+      </div>
+      <ul id="list"></ul>
+      <p id="empty">No transactions yet. Add one using the form.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Milestone Project 1</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
